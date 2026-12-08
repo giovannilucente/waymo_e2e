@@ -29,6 +29,11 @@ By default, `train.py` looks for the dataset at `dataset_root/` in the repositor
 It expects split directories matching `training_*` and `val_*`, each containing
 scene directories with this structure:
 
+The example below shows the eight camera images along with the past and future
+trajectories for one dataset sample:
+
+![Example Waymo dataset sample showing camera images, past trajectory, and future trajectory](test/dataset_sample_1546.png)
+
 ```text
 dataset_root/
 ├── training_000/

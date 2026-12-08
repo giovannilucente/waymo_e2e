@@ -1,4 +1,4 @@
-# waymo_e2e
+# E2E Autonomous Driving on the Waymo Dataset
 
 This repository trains a conditional variational autoencoder (CVAE) for end-to-end
 trajectory planning using the Waymo dataset. The model conditions on images from

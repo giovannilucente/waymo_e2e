@@ -1,14 +1,27 @@
 # E2E Autonomous Driving on the Waymo Dataset
 
-This repository trains a conditional variational autoencoder (CVAE) for end-to-end
-trajectory planning using the Waymo dataset. The model conditions on images from
-eight vehicle cameras and a driving intent (`GO_STRAIGHT`, `GO_LEFT`, or
-`GO_RIGHT`) to generate a future vehicle trajectory. Training compares generated
-trajectories with ground truth using reconstruction and KL-divergence losses.
+This repository provides a training pipeline for end-to-end trajectory planning
+with Waymo driving data. Given images from the vehicle's cameras and a driving
+intent (`GO_STRAIGHT`, `GO_LEFT`, or `GO_RIGHT`), a model predicts the vehicle's
+future trajectory. The pipeline is designed to work with different model
+approaches rather than requiring a variational model.
 
-The training entry point is `train.py`. It currently uses 20 future trajectory
-points, 256 x 256 camera images, a batch size of 4, and 10 epochs. The training
-settings and dataset path can be changed in that file.
+Two example models are included:
+
+- **CVAE**: a conditional variational autoencoder trained with trajectory
+  reconstruction, KL-divergence, and generated-trajectory losses.
+- **Trajectory regressor**: a standard supervised model that directly predicts
+  the future trajectory and is trained with mean squared error.
+
+Both use the same dataset loader, training/validation loop, ADE metric,
+checkpointing, and prediction plots. Select the model by changing `model_type`
+near the bottom of `train.py` to `"cvae"` or `"regressor"`. Model-specific
+training behavior is isolated behind adapters, so another model can be added
+without changing the epoch loop.
+
+The default settings are 20 future trajectory points, 256 x 256 camera images,
+a batch size of 4, and 10 epochs. Dataset path and training settings are
+configurable in `train.py`.
 
 ## Dataset
 
@@ -87,9 +100,11 @@ python3 -m pip install matplotlib tqdm
 python3 train.py
 ```
 
-The model uses pretrained ResNet-50 weights, which may be downloaded the first
+The CVAE uses pretrained ResNet-50 weights, which may be downloaded the first
 time it is initialized. The best checkpoint, validation metrics, and prediction
-plots are written to `results/simpleCVAE_reconstruction_kld/`.
+plots are written under `results/`, in a directory named for the selected model
+and loss (for example, `results/cvae_reconstruction_kld/` or
+`results/regressor_mse/`).
 
 To re-enter the same container after it has stopped:
 
